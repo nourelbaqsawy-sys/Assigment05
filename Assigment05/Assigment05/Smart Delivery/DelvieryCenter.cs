@@ -6,51 +6,48 @@ namespace Assigment05.Smart_Delivery
 {
     internal struct DelvieryCenter
     {
-        internal int Count;
-        private Shipmentcs[] _shipments;
-
-        public DelvieryCenter()
+        private Shipment[] shipments;
+        public DelvieryCenter ()
         {
-            _shipments = new Shipmentcs[10];
+            shipments = new Shipment[10];
         }
-
-        public Shipmentcs this[int index]
+        public Shipment this[int index]
         {
             get
             {
-                if (index >= 0 && index < _shipments.Length)
-                    return _shipments[index];
+                if (index >= 0 && index < shipments.Length)
+                    return shipments[index];
 
                 return default;
             }
+
             set
             {
-                if (index >= 0 && index < _shipments.Length)
-                    _shipments[index] = value;
+                if (index >= 0 && index < shipments.Length)
+                    shipments[index] = value;
             }
         }
 
-        public Shipmentcs this[string trackingCode]
+        public Shipment this[string trackingCode]
         {
             get
             {
-                for (int i = 0; i < _shipments.Length; i++)
+                for (int i = 0; i < shipments.Length; i++)
                 {
-                    if (_shipments[i].TrackingCode.() == trackingCode)
-                        return _shipments[i];
+                    if (shipments[i].TrackingCode == trackingCode)
+                        return shipments[i];
                 }
 
                 return default;
             }
         }
-
-        public bool AddShipment(Shipmentcs shipment)
+        public bool AddShipment(Shipment shipment)
         {
-            for (int i = 0; i < _shipments.Length; i++)
+            for (int i = 0; i < shipments.Length; i++)
             {
-                if (string.IsNullOrEmpty(_shipments[i].TrackingCode.ToString()))
+                if (string.IsNullOrWhiteSpace(shipments[i].TrackingCode))
                 {
-                    _shipments[i] = shipment;
+                    shipments[i] = shipment;
                     return true;
                 }
             }
@@ -59,3 +56,5 @@ namespace Assigment05.Smart_Delivery
         }
     }
 }
+    
+
