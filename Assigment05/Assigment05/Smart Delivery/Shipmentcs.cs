@@ -1,14 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Assigment05.Smart_Delivery;
 
-namespace Assigment05.Smart_Delivery
+namespace Assigment05
 {
-    internal struct Shipmentcs
+    internal struct Shipment
     {
-
-        private int trackingcode;
-        public int TrackingCode { get { return trackingcode; }  set;}
+        
+        private string? trackingcode;
+        public string? TrackingCode { get { return trackingcode; }  set;}
 
         private string description;
         public string Description 
@@ -21,6 +22,8 @@ namespace Assigment05.Smart_Delivery
                      description = value;
             }
         }
+
+        public DeliveryAddress Destination { get; set; }
 
         private int _weight;
         public int Weight
@@ -37,8 +40,6 @@ namespace Assigment05.Smart_Delivery
         private double deliveryfee;
         public double Deliveryfee { get; private set { if (deliveryfee > 0) { deliveryfee = value; } }}
 
-        public DeliveryAddress Destination { get; set;}
-
         public double EstimatedCost
         {
             get
@@ -47,7 +48,7 @@ namespace Assigment05.Smart_Delivery
             }
         }
 
-        public Shipmentcs (int tracking_code)
+        public Shipment (string tracking_code)
         {
             trackingcode = tracking_code;
             Weight = 1;
@@ -56,7 +57,7 @@ namespace Assigment05.Smart_Delivery
             Deliveryfee = 50;
         }
 
-        public Shipmentcs (int tracking_code , int weight , string description , DeliveryAddress deliveryAddress )
+        public Shipment (string tracking_code , int weight , string description , DeliveryAddress deliveryAddress)
         {
             trackingcode = tracking_code;
             _weight = weight;

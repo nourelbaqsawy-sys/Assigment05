@@ -33,100 +33,28 @@ namespace Assigment05
 
             Console.WriteLine("=======================================");
 
-            //
-
-            Shipmentcs ship1 = new Shipmentcs(155,65,"Glass",add2);
-            ship1.Printallinfo();
-
-    
-
-            DelvieryCenter center = new DelvieryCenter();
-
+            DelvieryCenter DC = new DelvieryCenter();
             
-            for (int i = 1; i <= 3; i++)
+            Shipment shipment1 = new Shipment("123", 10, "Electronics", add1);
+            Shipment shipment2 = new Shipment("456", 5, "Clothing", add2);
+
+            DC.AddShipment(shipment1);
+            DC.AddShipment(shipment2);
+
+            for (int i = 0; i < 10; i++)
             {
-                Console.WriteLine($"Enter data for shipment {i}");
-
-                Console.Write("Tracking code: ");
-                int trackingCode = int.Parse(Console.ReadLine()!);
-
-                Console.Write("Weight: ");
-                int weight = int.Parse(Console.ReadLine()!);
-
-                Console.Write("Description: ");
-                string description = Console.ReadLine()!;
-
-                Console.Write("City: ");
-                string city = Console.ReadLine()!;
-
-                Console.Write("Street: ");
-                string street = Console.ReadLine()!;
-
-                Console.Write("Building number: ");
-                int buildingNumber = int.Parse(Console.ReadLine()!);
-
-                DeliveryAddress address =
-                    new DeliveryAddress(city, street, buildingNumber);
-
-                Shipmentcs shipment =
-                    new Shipmentcs(
-                        trackingCode,
-                        weight,
-                        description,
-                        address);
-
-                center.AddShipment(shipment);
-
-                Console.WriteLine();
+                Shipment shipment = DC[i];
+                if (!string.IsNullOrWhiteSpace(shipment.TrackingCode))
+                {
+                    Console.WriteLine($"Shipment {i + 1}:");
+                    Console.WriteLine($"Tracking Code: {shipment.TrackingCode}");
+                    Console.WriteLine($"Description: {shipment.Description}");
+                    Console.WriteLine($"Weight: {shipment.Weight}");
+                    Console.WriteLine($"Destination: {shipment.Destination}");
+                    Console.WriteLine($"Estimated Cost: {shipment.EstimatedCost}");
+                    Console.WriteLine();
+                }
             }
-
-         
-            Console.WriteLine("All shipments:");
-
-            for (int i = 0; i < center.Count; i++)
-            {
-                Shipmentcs shipment = center[i];
-
-                shipment.Printallinfo();
-                shipment.Destination.GetFullAddress();
-                Console.WriteLine();
-            }
-
-            Console.Write("Enter a tracking code to search: ");
-            string searchCode = Console.ReadLine()!;
-
-            Shipmentcs? foundShipment = center[searchCode];
-
-            if (foundShipment.HasValue)
-            {
-                Console.WriteLine("Shipment found:");
-
-                Shipmentcs shipment = foundShipment.Value;
-                shipment.Printallinfo();
-                shipment.Destination.GetFullAddress();
-            }
-            else
-            {
-                Console.WriteLine("Shipment not found.");
-            }
-
-            Console.WriteLine();
-            Console.WriteLine("DeliveryAddress struct copy demonstration:");
-
-            DeliveryAddress address1 =
-                new DeliveryAddress("Cairo", "Zamalek", 15);
-
-            DeliveryAddress address2 = address1;
-
-            address2.City = "Alexandria";
-            address2.Street = "Fouad Street";
-            address2.BuildingNumber = 18;
-
-            Console.WriteLine("Original address:");
-            address1.GetFullAddress();
-
-            Console.WriteLine("Copied and modified address:");
-            address2.GetFullAddress();
         }
     }
 }
